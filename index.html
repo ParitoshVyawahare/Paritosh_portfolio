@@ -166,8 +166,12 @@
     padding: 8px 16px 7px;
     border-radius: 999px;
     transition: all 0.25s;
+    position: relative;
   }
   .nav-links .nav-cta::after { display: none; }
+  .nav-links .nav-cta .cta-hover { display: none; }
+  .nav-links .nav-cta:hover .cta-default { display: none; }
+  .nav-links .nav-cta:hover .cta-hover { display: inline; font-family: 'Caveat', cursive; font-weight: 700; font-size: 18px; letter-spacing: 0; }
   .nav-links .nav-cta:hover {
     background: var(--c-orange);
     color: white;
@@ -665,6 +669,36 @@
     z-index: 3;
   }
 
+  /* Blue French Horn easter egg (for Robin) */
+  .french-horn-wrap {
+    position: absolute;
+    top: -18px;
+    right: -22px;
+    z-index: 4;
+    transform: rotate(15deg);
+    transition: transform 0.3s ease;
+    cursor: help;
+  }
+  .french-horn-wrap:hover { transform: rotate(0deg) scale(1.15); }
+  .french-horn-wrap:hover .french-horn-tip { opacity: 1; transform: translateY(0); }
+  .french-horn { width: 58px; height: auto; display: block; filter: drop-shadow(0 3px 6px rgba(74,144,226,0.35)); }
+  .french-horn-tip {
+    position: absolute;
+    top: 100%;
+    right: -8px;
+    margin-top: 8px;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: #4A90E2;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+  }
+
   .beg-text .section-eyebrow {
     font-family: 'Caveat', cursive;
     font-size: 52px;
@@ -743,6 +777,28 @@
 
   .career-track-title::before, .career-track-title::after { content: '✦ '; color: var(--umbrella); }
   .career-track-title::after { content: ' ✦'; }
+
+  .another-time {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--text-body);
+    text-align: right;
+    margin: 40px 40px 10px 0;
+    opacity: 0.75;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 0.01em;
+  }
+  .another-time::after {
+    content: '— T.M.';
+    display: block;
+    font-size: 0.55em;
+    font-style: normal;
+    opacity: 0.7;
+    margin-top: 4px;
+    color: var(--umbrella);
+    letter-spacing: 0.05em;
+  }
 
   .career-track::before {
     content: '';
@@ -1778,7 +1834,10 @@
           <a href="#playbook">Playbook</a>
           <a href="#graphs">Graphs</a>
           <a href="#journey">Journey</a>
-          <a href="#suitup" class="nav-cta">Call Paritosh</a>
+          <a href="#suitup" class="nav-cta">
+            <span class="cta-default">Call Paritosh</span>
+            <span class="cta-hover">Suit Up!</span>
+          </a>
         </div>
       </nav>
     </div>
@@ -1878,6 +1937,23 @@
           <div class="polaroid-caption">Paritosh · Boston '26</div>
         </div>
         <svg class="polaroid-mini-umbrella" viewBox="0 0 200 260"><use href="#umbrella"/></svg>
+        <div class="french-horn-wrap" title="For Robin. — Ted">
+          <svg class="french-horn" viewBox="0 0 130 100" aria-label="Blue French Horn">
+            <g stroke="#4A90E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="55" cy="60" r="26" fill="rgba(74,144,226,0.18)"/>
+              <circle cx="55" cy="60" r="15" fill="none"/>
+              <path d="M 78 45 Q 108 30 118 58 Q 108 82 78 68 Z" fill="#4A90E2"/>
+              <path d="M 92 52 Q 105 45 108 58" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" fill="none"/>
+              <rect x="45" y="20" width="20" height="14" rx="2" fill="#4A90E2"/>
+              <circle cx="49" cy="16" r="2.8" fill="#4A90E2"/>
+              <circle cx="55" cy="13" r="2.8" fill="#4A90E2"/>
+              <circle cx="61" cy="16" r="2.8" fill="#4A90E2"/>
+              <path d="M 25 55 L 38 46" fill="none"/>
+              <ellipse cx="21" cy="57" rx="5" ry="4" fill="#4A90E2"/>
+            </g>
+          </svg>
+          <span class="french-horn-tip">For Robin. ♥</span>
+        </div>
       </div>
 
       <div class="beg-text">
@@ -1919,6 +1995,8 @@
         </div>
       </div>
     </div>
+
+    <p class="another-time">but that's a story for another time...</p>
   </div>
 </section>
 
